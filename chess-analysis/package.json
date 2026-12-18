@@ -1,0 +1,18 @@
+{
+  "name": "kibitz-chess-analysis",
+  "version": "2.0.0",
+  "description": "Browser-based chess analysis board powered by Stockfish (WASM). Static site, deploys to Vercel.",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js && node scripts/dev.js",
+    "dev:mock": "STOCKFISH_BUILD=mock node scripts/build.js && node scripts/dev.js",
+    "test": "node test/rules.test.mjs && node test/engine.test.mjs && node test/review.test.mjs && node --test test/openings.test.mjs",
+    "test:e2e": "node test/e2e.mjs"
+  },
+  "dependencies": {
+    "stockfish": "^19.0.1"
+  },
+  "engines": { "node": ">=18" },
+  "license": "GPL-3.0-or-later"
+}
